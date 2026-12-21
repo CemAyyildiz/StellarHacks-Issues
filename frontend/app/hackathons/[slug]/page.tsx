@@ -21,6 +21,7 @@ import {
   resolveTrack,
 } from "../../../lib/content";
 import { findHackathon, type HackathonDetail } from "../../../lib/chain";
+import { standingOf } from "../../../lib/showcase/state";
 
 /**
  * One hackathon, as somebody with no account sees it.
@@ -92,6 +93,13 @@ export default async function Hackathon({
       <Tabs at={at} counts={{ projects, hackers }} lang={asked} />
 
       {at === "details" && <Details hackathon={hackathon} content={content} lang={shown} />}
+
+      {at === "projects" && standingOf(hackathon.phase, hackathon.visibility ?? hackathon.rules?.visibility ?? null) === "showcase" && (
+        <p className="mx-auto max-w-[96rem] px-6 pt-6 text-sm">
+          <a href={`/hackathons/${hackathon.slug}/showcase`}>Open the project showcase</a>
+          <span> to filter by track and prize, play demos and share or embed the results.</span>
+        </p>
+      )}
 
       {at === "projects" && <Projects hackathon={hackathon} />}
 
